@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://w3.org" viewBox="0 0 920 460" width="920" height="460">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-yellow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="460" fill="#0d1117"/>
+
+  <text x="28" y="34" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">STM8S103F3 + TM1638 Flowmeter Tester — Hardware &amp; Software Architecture</text>
+  <text x="28" y="54" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">AVKrobotics (2026) | 16 MHz HSI Bare-Metal C | Real-Time Flow Rate (pulses/min) &amp; Total Pulse Counter</text>
+
+  <!-- Flowmeter Sensor -->
+  <rect x="28" y="90" width="220" height="165" rx="8" fill="#1f2937" stroke="#38bdf8" stroke-width="2"/>
+  <text x="44" y="116" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">FLOWMETER SENSOR</text>
+  <text x="44" y="135" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Water / Air Hall-Effect</text>
+  <line x1="44" y1="145" x2="232" y2="145" stroke="#374151" stroke-width="1"/>
+  <text x="44" y="168" fill="#c9d1d9" font-family="monospace" font-size="12">&#8226; VCC: +5V DC</text>
+  <text x="44" y="188" fill="#c9d1d9" font-family="monospace" font-size="12">&#8226; GND: Common Ground</text>
+  <text x="44" y="208" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">&#8226; OUT: Square Pulses</text>
+  <text x="44" y="232" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Falling-edge trigger (1 &#8594; 0)</text>
+
+  <!-- STM8S103F3 MCU -->
+  <rect x="320" y="78" width="280" height="350" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/>
+  <text x="342" y="105" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">STM8S103F3P6 MCU</text>
+  <text x="342" y="124" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">8-Bit Core @ 16 MHz HSI | 8KB Flash / 1KB RAM</text>
+
+  <rect x="338" y="138" width="244" height="54" rx="6" fill="#27201c" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="350" y="158" fill="#fbbf24" font-family="monospace" font-size="12">1. Boot Self-Test Scroll</text>
+  <text x="350" y="177" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">"AVHROB0tiCS GENA 2026" (32 steps)</text>
+
+  <rect x="338" y="202" width="244" height="68" rx="6" fill="#27201c" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="350" y="222" fill="#38bdf8" font-family="monospace" font-size="12">2. 1.0s Measurement Window</text>
+  <text x="350" y="240" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">timer_loop (195) + PC6 Edge Detect</text>
+  <text x="350" y="257" fill="#c9d1d9" font-family="monospace" font-size="12">rate = pulses_per_sec * 60</text>
+
+  <rect x="338" y="280" width="244" height="64" rx="6" fill="#27201c" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="350" y="300" fill="#34d399" font-family="monospace" font-size="12">3. Bit-Bang TM1638 Driver</text>
+  <text x="350" y="318" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Cmd 0x40 (Auto-Inc) + 0xC0 (Addr)</text>
+  <text x="350" y="334" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Brightness: 0x8F (Max)</text>
+
+  <rect x="338" y="354" width="244" height="58" rx="6" fill="#27201c" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="350" y="374" fill="#f87171" font-family="monospace" font-size="12">4. Bus Turnaround Key Scan</text>
+  <text x="350" y="392" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Cmd 0x42 &#8594; PC3 Input &#8594; S1 Reset</text>
+
+  <!-- TM1638 Module -->
+  <rect x="672" y="78" width="220" height="350" rx="8" fill="#14261c" stroke="#34d399" stroke-width="2"/>
+  <text x="690" y="105" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">TM1638 MODULE</text>
+  <text x="690" y="124" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">8-Digit 7-Seg + 8 Keys + 8 LEDs</text>
+
+  <rect x="688" y="140" width="188" height="58" rx="4" fill="#090d16" stroke="#34d399" stroke-width="1.5"/>
+  <text x="698" y="172" fill="#38bdf8" font-family="monospace" font-size="20" font-weight="bold">0360</text>
+  <text x="786" y="172" fill="#34d399" font-family="monospace" font-size="20" font-weight="bold">1248</text>
+  <text x="696" y="190" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">pulses/min</text>
+  <text x="790" y="190" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">total cnt</text>
+
+  <rect x="688" y="214" width="188" height="74" rx="4" fill="#090d16" stroke="#34d399" stroke-width="1.5"/>
+  <text x="698" y="236" fill="#fbbf24" font-family="monospace" font-size="12">[S1] RESET COUNTER</text>
+  <text x="698" y="256" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">Clears rate &amp; total to 0000</text>
+  <text x="698" y="274" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">[S2..S8] Reserved / Expansion</text>
+
+  <text x="690" y="316" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Bus Interface (5V)</text>
+  <text x="690" y="338" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">STB  &#8592; PD3 (Strobe)</text>
+  <text x="690" y="360" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">CLK  &#8592; PD2 (Clock)</text>
+  <text x="690" y="382" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">DIO  &#8596; PC3 (Data I/O)</text>
+  <text x="690" y="406" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">SWIM Debug: PD1 (ST-LINK)</text>
+
+  <!-- Arrows -->
+  <path d="M 248 204 L 316 204" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="255" y="196" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">PC6</text>
+
+  <path d="M 600 165 L 668 165" stroke="#34d399" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)"/>
+  <text x="610" y="157" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">PD3 STB</text>
+
+  <path d="M 600 235 L 668 235" stroke="#34d399" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)"/>
+  <text x="610" y="227" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">PD2 CLK</text>
+
+  <path d="M 604 375 L 668 375" stroke="#fbbf24" stroke-width="2.2" fill="none" marker-start="url(#arrow-yellow-rev)" marker-end="url(#arrow-yellow)"/>
+  <text x="608" y="365" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">PC3 DIO</text>
+</svg>
