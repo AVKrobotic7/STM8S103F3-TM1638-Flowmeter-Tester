@@ -19,7 +19,33 @@ Upon power-up, the device performs a visual segment self-test by scrolling the *
 
 ## 🏗 System Architecture Diagram
 
-![System Architecture](docs/architecture.svg)
+```mermaid
+flowchart LR
+    subgraph SENSOR ["Flowmeter Sensor (Water / Air)"]
+        S_OUT["Hall-Effect Pulse Output<br/>+5V | GND | OUT (1 → 0)"]
+    end
+
+    subgraph MCU ["STM8S103F3P6 MCU (16 MHz HSI)"]
+        direction TB
+        P1["1. Boot Self-Test Scroll<br/>'AVHROB0tiCS GENA 2026'"]
+        P2["2. 1.0s Window (timer_loop=195)<br/>PC6 Edge Detect → rate = pps * 60"]
+        P3["3. Bit-Bang TM1638 Driver<br/>Cmd 0x40 + 0xC0 | Brightness 0x8F"]
+        P4["4. Bus Turnaround Key Scan<br/>Cmd 0x42 → PC3 Input → S1 Reset"]
+        P1 --> P2 --> P3 --> P4
+    end
+
+    subgraph TM1638 ["TM1638 Display & Keypad Module"]
+        direction TB
+        DISP["8-Digit 7-Segment LED<br/>Left: 0360 (pulses/min)<br/>Right: 1248 (Total Pulses)"]
+        KEYS["8x Tactile Keypad<br/>[S1] Instant Counter Reset"]
+    end
+
+    S_OUT -->|"PC6 (Input Pull-Up)"| P2
+    P3 -->|"PD3 (STB)"| DISP
+    P3 -->|"PD2 (CLK)"| DISP
+    P4 <-->|"PC3 (DIO In/Out)"| KEYS
+```
+
 
 ---
 
